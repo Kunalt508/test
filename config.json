@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "description": "AI Voice Interview Assistant Configuration",
+  
+  "models": {
+    "encoder": {
+      "name": "MiniLM-L6-v2",
+      "path": "models/encoder",
+      "modelFile": "model_quantized.onnx",
+      "purpose": "Sentence embeddings for topic classification and filler detection",
+      "size_mb": 22,
+      "embedding_dim": 384,
+      "max_sequence_length": 128
+    },
+    "summarizer": {
+      "name": "T5-small",
+      "path": "models/summarizer",
+      "encoderFile": "encoder_model_quantized.onnx",
+      "decoderFile": "decoder_model_quantized.onnx",
+      "purpose": "Abstractive text summarization",
+      "size_mb": 60,
+      "max_input_length": 512,
+      "max_output_length": 100,
+      "vocab_size": 32128
+    }
+  },
+  
+  "performance": {
+    "targets": {
+      "model_load_time_ms": 3000,
+      "encoder_inference_ms": 50,
+      "summarizer_inference_ms": 200
+    },
+    "onnx_runtime": {
+      "execution_providers": ["wasm"],
+      "graph_optimization_level": "all",
+      "enable_cpu_mem_arena": true,
+      "enable_mem_pattern": true
+    }
+  },
+  
+  "summarization": {
+    "update_interval_ms": 3000,
+    "min_transcript_length": 50,
+    "options": {
+      "max_length": 100,
+      "min_length": 30,
+      "num_beams": 4,
+      "length_penalty": 2.0,
+      "early_stopping": true
+    }
+  },
+  
+  "pause_detection": {
+    "threshold_ms": 1200,
+    "enabled": true
+  },
+  
+  "filler_phrases": {
+    "enabled": true,
+    "topics": ["experience", "deployment", "performance", "ml_ai", "challenges", "general"]
+  },
+  
+  "ui": {
+    "auto_scroll": true,
+    "show_metrics": true,
+    "show_compression_stats": true,
+    "animation_enabled": true
+  },
+  
+  "simulation": {
+    "enabled": true,
+    "min_delay_ms": 1500,
+    "max_delay_ms": 3500,
+    "sample_count": 15
+  },
+  
+  "debug": {
+    "console_logging": true,
+    "show_debug_panel": false,
+    "performance_tracking": true
+  }
+}

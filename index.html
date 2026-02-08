@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Interview Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ AI Voice Interview Assistant</h1>
+            <p class="subtitle">Real-time Abstractive Summarization & Contextual Fillers</p>
+            <div class="badges">
+                <span class="badge badge-success">🧠 T5-small</span>
+                <span class="badge badge-info">📦 MiniLM</span>
+                <span class="badge badge-warning">🔒 Offline</span>
+            </div>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">⚡</div>
+                <div class="metric-content">
+                    <span class="metric-label">Model Load</span>
+                    <span id="load-time" class="metric-value">--</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon">🧠</div>
+                <div class="metric-content">
+                    <span class="metric-label">Embedding</span>
+                    <span id="embed-time" class="metric-value">--</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon">📝</div>
+                <div class="metric-content">
+                    <span class="metric-label">Summary</span>
+                    <span id="summary-time" class="metric-value">--</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon">💾</div>
+                <div class="metric-content">
+                    <span class="metric-label">Model Size</span>
+                    <span id="model-size" class="metric-value">--</span>
+                </div>
+            </div>
+            
+            <div class="metric-card status-card">
+                <div class="metric-icon">🔄</div>
+                <div class="metric-content">
+                    <span class="metric-label">Status</span>
+                    <span id="status" class="metric-value status-init">Loading...</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon">📊</div>
+                <div class="metric-content">
+                    <span class="metric-label">Sentences</span>
+                    <span id="sentence-count" class="metric-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📋 Live Transcript</h2>
+                    <div class="panel-actions">
+                        <button id="clear-btn" class="btn-icon" title="Clear">🗑️</button>
+                        <button id="pause-btn" class="btn-icon" title="Pause">⏸️</button>
+                    </div>
+                </div>
+                <div id="transcript" class="transcript-box"></div>
+                <button id="start-btn" class="btn-primary" disabled>
+                    Start Interview
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>✨ AI Summary</h2>
+                    <span class="badge badge-sm">Abstractive</span>
+                </div>
+                <div id="summary" class="summary-box">
+                    <div class="empty-state">Summary will appear here...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filler-section">
+            <h3>💬 Last Filler Phrase</h3>
+            <div id="filler-display" class="filler-box">Waiting for pause...</div>
+            <div class="filler-meta">
+                <span id="filler-topic">Topic: None</span>
+                <span id="filler-count">Count: 0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.16.3/dist/ort.min.js"></script>
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/embedder.js"></script>
+    <script type="module" src="js/summarizer.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
