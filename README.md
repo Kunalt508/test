@@ -3,24 +3,24 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     Browser (Client-Side)                    │
+│                     Browser (Client-Side)                   │
 ├─────────────────────────────────────────────────────────────┤
-│                                                               │
-│  Voice Input Stream → Text Transcript                        │
-│         ↓                                                     │
+│                                                             │
+│  Voice Input Stream → Text Transcript                       │
+│         ↓                                                   │
 │  ┌──────────────────┐          ┌────────────────────┐       │
 │  │  MiniLM Encoder  │          │     T5-small       │       │
 │  │                  │          │                    │       │
 │  │                  │          │                    │       │
 │  │  • Topic detect  │          │  • Abstractive     │       │
-│  │  • Embeddings    │          │    summarization  │       │
+│  │  • Embeddings    │          │    summarization  │        │
 │  └─────┬────────────┘          └─────────┬──────────┘       │
-│        ↓                                  ↓                  │
+│        ↓                                  ↓                 │
 │  ┌──────────────┐              ┌──────────────────┐         │
 │  │ Pause Detect │              │  Summary Display │         │
 │  │   + Fillers  │              │                  │         │
 │  └──────────────┘              └──────────────────┘         │
-│                                                               │
+│                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
 ##  Project Structure
